@@ -220,17 +220,18 @@ function App() {
               MAKE YOUR MARK <ArrowRight size={18} />
             </button>
           </div>
-          <div className="hero-art">
-            <div className="sunset" />
-            <div className="water" />
-            <Palm className="palm-left" />
-            <Palm className="palm-right" />
-            <div className="beach-house">
-              GOA
-              <br />
-              BEACH
-            </div>
-            <div className="wave">〰〰〰</div>
+          <div className="hero-art hero-video-wrap">
+            <video
+              className="hero-video"
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              aria-label="Hacker Goa House event video"
+            >
+              <source src="/assets/hhg-goa.mp4" type="video/mp4" />
+            </video>
           </div>
         </section>
         <section id="about" className="brief-section">
