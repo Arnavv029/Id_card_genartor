@@ -152,15 +152,6 @@
   text-overflow: ellipsis;
 }
 
-.official-team-sub {
-  margin: 0.3em 0 0;
-  color: #0b3a26;
-  font-family: "Poppins", "Inter", sans-serif;
-  font-weight: 500;
-  font-size: clamp(6px, 2.2cqw, 10.5px);
-  opacity: 0.75;
-}
-
 .official-skill {
   position: absolute;
   z-index: 4;

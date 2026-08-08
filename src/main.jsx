@@ -63,7 +63,6 @@ function CardArt({ mode, photo, data, qrCode }) {
       <div className="official-team-block">
         <p className="official-col-heading">TEAM NAME</p>
         <p className="official-team-value">{data.teamName || "YOUR TEAM"}</p>
-        <p className="official-team-sub">Hacker Goa House</p>
       </div>
     </div>
   );
