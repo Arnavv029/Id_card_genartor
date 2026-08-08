@@ -131,7 +131,7 @@
   white-space: normal;
 }
 
-.official-hackerid-block {
+.official-team-block {
   position: absolute;
   z-index: 4;
   left: 55%;
@@ -139,7 +139,7 @@
   width: 42%;
 }
 
-.official-hackerid-value {
+.official-team-value {
   margin: 0;
   color: #0b3a26;
   font-family: "Poppins", "Inter", sans-serif;
@@ -147,9 +147,12 @@
   letter-spacing: 0.03em;
   font-size: clamp(9px, 4.4cqw, 21px);
   line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.official-hackerid-sub {
+.official-team-sub {
   margin: 0.3em 0 0;
   color: #0b3a26;
   font-family: "Poppins", "Inter", sans-serif;

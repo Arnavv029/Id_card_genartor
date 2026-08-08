@@ -24,27 +24,6 @@ function Palm({ className = "" }) {
 
 const BUILD_QUOTE = "Build something today your future self will thank you for.";
 
-function hashSeed(str) {
-  let h = 0;
-  for (let i = 0; i < str.length; i++) {
-    h = (h << 5) - h + str.charCodeAt(i);
-    h |= 0;
-  }
-  return Math.abs(h);
-}
-
-function generateHackerId(seed) {
-  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  const base = seed && seed.trim() ? seed.trim().toLowerCase() : "hacker-goa-house-demo";
-  let n = hashSeed(base) || 1;
-  let code = "";
-  for (let i = 0; i < 5; i++) {
-    code += chars[n % chars.length];
-    n = Math.floor(n / chars.length) + hashSeed(base + i);
-  }
-  return `HGH26-${code}`;
-}
-
 function CardArt({ mode, photo, data, qrCode }) {
   const isPfp = mode === "pfp";
 
@@ -61,8 +40,6 @@ function CardArt({ mode, photo, data, qrCode }) {
         />
       </div>
     );
-
-  const hackerId = generateHackerId(data.name);
 
   return (
     <div className="export-art official-id-art">
@@ -83,10 +60,10 @@ function CardArt({ mode, photo, data, qrCode }) {
         {qrCode && <img className="official-qr-code" src={qrCode} alt="QR code linking to hhgoa.com" />}
         <p className="official-col-heading official-qr-heading">CONNECT<br />WITH US</p>
       </div>
-      <div className="official-hackerid-block">
-        <p className="official-col-heading">HACKER ID</p>
-        <p className="official-hackerid-value">{hackerId}</p>
-        <p className="official-hackerid-sub">hhgoa.com/id</p>
+      <div className="official-team-block">
+        <p className="official-col-heading">TEAM NAME</p>
+        <p className="official-team-value">{data.teamName || "YOUR TEAM"}</p>
+        <p className="official-team-sub">Hacker Goa House</p>
       </div>
     </div>
   );
@@ -100,6 +77,7 @@ function App() {
     name: "",
     role: "BUILDER",
     skill: "",
+    teamName: "",
   });
   const [generated, setGenerated] = useState(false);
   const [qrCode, setQrCode] = useState(null);
@@ -411,6 +389,14 @@ function App() {
                     placeholder="e.g. Full Stack Developer"
                     value={data.skill}
                     onChange={(e) => update("skill", e.target.value)}
+                  />
+                </label>
+                <label>
+                  TEAM NAME
+                  <input
+                    placeholder="e.g. The Problem Solvers"
+                    value={data.teamName}
+                    onChange={(e) => update("teamName", e.target.value)}
                   />
                 </label>
               </div>
